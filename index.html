@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bucin cenn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff5e8e;
+            --secondary-color: #6a11cb;
+            --accent-color: #ffcc00;
+            --dark-color: #2d1b69;
+            --light-color: #fff9fc;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f9e6ef 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 94, 142, 0.1);
+            color: var(--primary-color);
+        }
+
+        nav ul li a.active {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(255, 94, 142, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 94, 142, 0.4);
+        }
+
+        .features {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            z-index: 2;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        .messages {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #fdf2ff 0%, #fce8f4 100%);
+        }
+
+        .message-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .message {
+            min-width: 100%;
+            padding: 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .message i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .message-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .message-author {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Love Calculator */
+        .love-calc {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #fff9fc 0%, #f5f7ff 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .calc-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .calc-result {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .heart-animation {
+            font-size: 2rem;
+            color: var(--primary-color);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--dark-color), #4a2a8a);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transition: all 0.5s ease;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+                width: 100%;
+            }
+            
+            nav ul li a {
+                display: block;
+                text-align: center;
+                padding: 15px;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                padding: 30px 20px;
+            }
+            
+            .calc-container {
+                padding: 30px 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                BUCIN SELAMANYA
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#messages">Pesan Romantis</a></li>
+                    <li><a href="#calculator">Kalkulator Cinta</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Ungkapkan Perasaanmu Dengan Cara Yang <span class="heart-animation">Keren</span></h1>
+            <p>Website ini dibuat khusus untuk membantu kamu mengungkapkan perasaan dengan cara yang romantis, kreatif, dan pastinya bikin dia terkesan. Dari pesan romantis hingga ide kencan, semua ada di sini!</p>
+            <a href="#calculator" class="cta-button">Coba Kalkulator Cinta <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">BUCIN FITURE</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Pesan Romantis</h3>
+                    <p>Koleksi pesan cinta dan kata-kata romantis yang bisa kamu kirim untuk membuat hari spesialnya semakin berkesan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Ide Kencan Kreatif</h3>
+                    <p>Ratusan ide kencan unik dan kreatif yang pasti akan membuat hubungan kalian semakin seru dan penuh kejutan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Rekomendasi Hadiah</h3>
+                    <p>Inspirasi hadiah spesial yang sesuai dengan kepribadiannya, dari yang sederhana hingga yang mewah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="messages" id="messages">
+        <div class="container">
+            <h2 class="section-title">Quote Kehidupan</h2>
+            <div class="message-slider">
+                <div class="message-container">
+                    <div class="message">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="message-text">"Cinta bukan tentang menemukan orang yang sempurna, tapi tentang melihat orang yang tidak sempurna dengan cara yang sempurna."</p>
+                        <p class="message-author">- Untuk Dia yang Spesial</p>
+                    </div>
+                    <div class="message">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="message-text">"Jika aku diberi satu kesempatan untuk mengubah sesuatu di dunia ini, aku hanya akan mengubah diriku menjadi seseorang yang bisa selalu ada untukmu."</p>
+                        <p class="message-author">- Dari Hatiku</p>
+                    </div>
+                    <div class="message">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="message-text">"Kamu adalah alasan mengapa aku tersenyum setiap hari, dan mimpi indah yang selalu kuharapkan setiap malam."</p>
+                        <p class="message-author">- Bucin Sejati</p>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="love-calc" id="calculator">
+        <div class="container">
+            <h2 class="section-title">Kalkulator Kecocokan Cinta</h2>
+            <div class="calc-container">
+                <h3>Cek Kecocokan Kalian!</h3>
+                <div class="input-group">
+                    <label for="name1">Namamu</label>
+                    <input type="text" id="name1" placeholder="Masukkan namamu">
+                </div>
+                <div class="input-group">
+                    <label for="name2">Nama Pasanganmu</label>
+                    <input type="text" id="name2" placeholder="Masukkan nama pasanganmu">
+                </div>
+                <button class="cta-button" id="calculate-btn">Hitung Kecocokan <i class="fas fa-heart"></i></button>
+                <div class="calc-result" id="result">
+                    <span>Hasil akan muncul di sini</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bucin&Keren</h3>
+                    <p>Website ini dibuat dengan sepenuh hati untuk membantu kamu mengungkapkan perasaan dengan cara yang kreatif dan romantis.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Fitur Romantis</a></li>
+                        <li><a href="#messages">Pesan Cinta</a></li>
+                        <li><a href="#calculator">Kalkulator Cinta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Tips Bucin</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Mengungkapkan Cinta</a></li>
+                        <li><a href="#">Ide Kencan Murah Meriah</a></li>
+                        <li><a href="#">Hadiah Spesial Anniversary</a></li>
+                        <li><a href="#">Kata-kata Bucin Terupdate</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Dibuat dengan <i class="fas fa-heart" style="color: #ff5e8e;"></i> untuk para Bucin di seluruh dunia &copy; 2023 Bucin&Keren</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        const messageContainer = document.querySelector('.message-container');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        
+        function showSlide(slideIndex) {
+            messageContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[slideIndex].classList.add('active');
+            
+            currentSlide = slideIndex;
+        }
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+        
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % dots.length;
+            showSlide(currentSlide);
+        }, 5000);
+        
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultDiv = document.getElementById('result');
+        
+        calculateBtn.addEventListener('click', function() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+            
+            if (!name1 || !name2) {
+                resultDiv.innerHTML = '<span style="color:#ff5e8e;">Harap isi kedua nama terlebih dahulu!</span>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="heart-animation"><i class="fas fa-heart"></i></div> Menghitung kecocokan...';
+            
+            setTimeout(() => {
+                let seed = 0;
+                for (let i = 0; i < name1.length; i++) {
+                    seed += name1.charCodeAt(i);
+                }
+                for (let i = 0; i < name2.length; i++) {
+                    seed += name2.charCodeAt(i);
+                }
+                
+                const percentage = 70 + (seed % 30);
+                
+                let message = '';
+                if (percentage >= 90) {
+                    message = 'Kalian adalah pasangan yang sangat cocok! Hubungan kalian penuh dengan keharmonisan dan cinta.';
+                } else if (percentage >= 80) {
+                    message = 'Kecocokan kalian sangat tinggi! Pertahankan komunikasi yang baik dan hubungan akan semakin kuat.';
+                } else if (percentage >= 70) {
+                    message = 'Kalian memiliki potensi hubungan yang baik. Butuh sedikit usaha untuk lebih memahami satu sama lain.';
+                }
+                
+                resultDiv.innerHTML = `
+                    <div>
+                        <h3>Kecocokan ${name1} & ${name2}</h3>
+                        <div style="font-size: 3rem; color: #ff5e8e; margin: 10px 0;">${percentage}%</div>
+                        <p style="font-size: 1rem; color: #666;">${message}</p>
+                    </div>
+                `;
+            }, 1500);
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
